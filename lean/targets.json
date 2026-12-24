@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "07490b5f95620ced65fc81a81b22d75e83877655565231eb26a2bed65697adf3",
-      "source": {
-        "revision": "5572a96f74fab2325aa8c2a245c32ccd74d1153a",
-        "path": "README.md",
-        "sha256": "b8ad77c97223824ddaadb2a8c9eca2f42bc8dc8485e461687a905205c3d94583",
-        "authors": [
-          "Hugo Pfoertner"
-        ],
-        "locator": "Hugo Pfoertner, OEIS A398603, revision seven, lines two through seven. The table and the twelve term example.",
-        "prior_credit": "Hugo Pfoertner reported the table and the example in OEIS A398603. The companion A398604 gives the steps. The Open Math Agents comparison includes lower bounds for lengths thirteen through thirty, due in part to thread3d. Beyond thirty its comparison allows some smaller endpoints and does not certify the whole table."
-      },
       "reading": {
         "en": {
           "statement": "For a positive integer $n$ consider the arithmetic progressions\n$$a,\\ a+d,\\ \\ldots,\\ a+(n-1)d$$\nwith integers $a\\ge 0$ and $d\\ge 1$. Each term must have a representation $x^2+y^2$ with nonnegative integers $x,y$. The pair may vary from term to term. Write $E(n)$ for the smallest possible last term.\n\nThe values of $E(1)$ through $E(33)$, read across successive rows, are\n\n$0,1,2,13,17,61$\n\n$73,85,97,109,121,961$\n\n$2225,2309,2393,2477,2561,2645$\n\n$2729,2813,2897,71633,479581,664445$\n\n$685697,1141625,1184129,4281133,4344889,4408645$\n\n$25371361,26143825,33344305$\n\nAt length $12$ a progression attaining the minimum starts at $37$ with common difference $84$. Its terms are\n\n$37,121,205,289,373,457,541,625,709,793,877,961$.\n\nNo progression of this length has a smaller last term under the same conditions. Continuing with the same difference would give $961+84=1045$, which cannot be written as a sum of two squares of nonnegative integers.",
@@ -35,7 +23,43 @@
           "title": "两平方和等差数列在前 33 种长度下的最小末项",
           "value": "每个数值都要求给出达到它的数列，并排除所有正公差下更小的末项。例子还要求指出指定的数列在哪里中断。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Index one uses the first list entry at position zero. The formal table ends at length thirty three inclusive. The later corrections to A093365 concern different lengths. A zero in the companion step table at length one marks the absence of any gap.",
+        "correspondence": {
+          "conclusion": "Every listed endpoint is attainable and minimal. The progression from 37 by steps of 84 attains 961 in twelve terms and 1045 is excluded.",
+          "correspondence": "The step is strictly positive. Starting at a and running forward gives exactly the terms obtained by starting at the endpoint and subtracting successive multiples of the step in reverse order. Requiring a nonnegative first term is equivalent to the endpoint being at least the total span. The witness must occur and be at most every other endpoint. Green and Tao, page fifty, obtain progressions of arbitrary length among primes congruent to one modulo four. Such primes are sums of two squares and are not perfect squares, so both coordinates can be positive. Thus both sets have members and taking the natural infimum gives the same minimum. Index one uses the first list entry at position zero. The formal table ends at length thirty three inclusive. The later corrections to A093365 concern different lengths. A zero in the companion step table at length one marks the absence of any gap.",
+          "definitions": "Zero is allowed as a coordinate and as the first term. A singleton has last term $a$ for every positive step.",
+          "hypotheses": "Integers from one through thirty three with all starts nonnegative and all steps positive.",
+          "reviewer": "site-review-SBeg3uZceihgpiegnoqCKsf-cKOvt90Y5KQsDr9qcZ8",
+          "scope": "Index one uses the first list entry at position zero. The formal table ends at length thirty three inclusive. The later corrections to A093365 concern different lengths. A zero in the companion step table at length one marks the absence of any gap.",
+          "source_statement": "For a positive integer $n$ consider the arithmetic progressions\n$$a,\\ a+d,\\ \\ldots,\\ a+(n-1)d$$\nwith integers $a\\ge 0$ and $d\\ge 1$. Each term must have a representation $x^2+y^2$ with nonnegative integers $x,y$. The pair may vary from term to term. Write $E(n)$ for the smallest possible last term.\n\nThe values of $E(1)$ through $E(33)$, read across successive rows, are\n\n$0,1,2,13,17,61$\n\n$73,85,97,109,121,961$\n\n$2225,2309,2393,2477,2561,2645$\n\n$2729,2813,2897,71633,479581,664445$\n\n$685697,1141625,1184129,4281133,4344889,4408645$\n\n$25371361,26143825,33344305$\n\nAt length $12$ a progression attaining the minimum starts at $37$ with common difference $84$. Its terms are\n\n$37,121,205,289,373,457,541,625,709,793,877,961$.\n\nNo progression of this length has a smaller last term under the same conditions. Continuing with the same difference would give $961+84=1045$, which cannot be written as a sum of two squares of nonnegative integers."
+        },
+        "dependencies": "Arithmetic and squares of natural numbers, finite progressions, comparison of endpoints and indexed lists. No unproved comparison is assumed.",
+        "domains": "Zero is allowed as a coordinate and as the first term. A singleton has last term $a$ for every positive step.",
+        "evidence": {
+          "audit_sha256": "70c5fb38a1a8348109adc24eb587b421a53c64c4e1983c6a407f4ef2e98cda06",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3686d62a3c80f7ba7712ab3496c58a7e646807ca08f3911c966149c0ec28108a"
+        },
+        "nonvacuity": "The singleton zero belongs. At length twelve the indicated progression reaches 961 and the next step leaves the set.",
+        "preparer": "site-publication-5572a96f74fab2325aa8c2a245c32ccd74d1153a",
+        "reviewer": "site-review-SBeg3uZceihgpiegnoqCKsf-cKOvt90Y5KQsDr9qcZ8",
+        "source_sha256": "b8ad77c97223824ddaadb2a8c9eca2f42bc8dc8485e461687a905205c3d94583",
+        "target_digest": "07490b5f95620ced65fc81a81b22d75e83877655565231eb26a2bed65697adf3"
+      },
+      "source": {
+        "authors": [
+          "Hugo Pfoertner"
+        ],
+        "locator": "Hugo Pfoertner, OEIS A398603, revision seven, lines two through seven. The table and the twelve term example.",
+        "path": "README.md",
+        "prior_credit": "Hugo Pfoertner reported the table and the example in OEIS A398603. The companion A398604 gives the steps. The Open Math Agents comparison includes lower bounds for lengths thirteen through thirty, due in part to thread3d. Beyond thirty its comparison allows some smaller endpoints and does not certify the whole table.",
+        "revision": "5572a96f74fab2325aa8c2a245c32ccd74d1153a",
+        "sha256": "b8ad77c97223824ddaadb2a8c9eca2f42bc8dc8485e461687a905205c3d94583"
+      },
+      "state": "ready",
+      "target_digest": "07490b5f95620ced65fc81a81b22d75e83877655565231eb26a2bed65697adf3"
     }
   }
 }
