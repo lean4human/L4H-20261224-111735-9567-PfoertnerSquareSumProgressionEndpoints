@@ -1,0 +1,8 @@
+import LaneScan
+
+namespace PfoertnerChecks
+
+theorem laneRange12 : scanLaneRange 12 12 = true := by
+  decide +kernel
+
+end PfoertnerChecks
