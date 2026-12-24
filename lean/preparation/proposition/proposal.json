@@ -1,0 +1,153 @@
+{
+  "clauses": [
+    {
+      "excerpt": "sums of two squares",
+      "id": "numbers",
+      "lean_fragment": "∃ x y : ℕ, lo ≤ x ∧ lo ≤ y ∧ t = x ^ 2 + y ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "arithmetic progression",
+      "id": "step",
+      "lean_fragment": "0 < d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "arithmetic progression of n numbers",
+      "id": "length",
+      "lean_fragment": "∀ i : ℕ, i < n → pfoertnerSquareSum lo (a + i * d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "end of an arithmetic progression",
+      "id": "end",
+      "lean_fragment": "m = a + (n - 1) * d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "least number",
+      "id": "least",
+      "lean_fragment": "pfoertnerEnd lo n m ∧ ∀ t : ℕ, pfoertnerEnd lo n t → m ≤ t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A001481",
+      "id": "zero",
+      "lean_fragment": "pfoertnerMinimum 0 n m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "25371361,26143825,33344305",
+      "id": "indices",
+      "lean_fragment": "1 ≤ n → n ≤ 33",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "0,1,2,13,17,61,73,85,97,109,121,961",
+      "id": "terms",
+      "lean_fragment": "[0,1,2,13,17,61,73,85,97,109,121,961",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2729,2813,2897,71633,479581,664445",
+      "id": "middle",
+      "lean_fragment": "2729,2813,2897,71633,479581,664445",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "4344889,4408645,25371361,26143825,33344305",
+      "id": "last",
+      "lean_fragment": "4344889,4408645,25371361,26143825,33344305",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(12) = 961",
+      "id": "lookup",
+      "lean_fragment": "pfoertnerEndpoints[n - 1]? = some m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "37, 121, 205, 289, 373, 457, 541, 625, 709, 793, 877, 961 with steps A398604(12) = 84",
+      "id": "example",
+      "lean_fragment": "pfoertnerProgression 0 12 37 84",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(12) = 961",
+      "id": "twelve",
+      "lean_fragment": "37 + 11 * 84 = (961 : ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1045 is not a term of A001481",
+      "id": "extension",
+      "lean_fragment": "¬ pfoertnerSquareSum 0 1045",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-5572a96f74fab2325aa8c2a245c32ccd74d1153a",
+  "reading": {
+    "en": {
+      "contribution": "Each value requires a witness and exclusion of every smaller endpoint over all positive steps. The example also asks where one specific progression stops.",
+      "credit": "Hugo Pfoertner reported the table and the example in OEIS A398603. The companion A398604 gives the steps. The Open Math Agents comparison includes lower bounds for lengths thirteen through thirty, due in part to thread3d. Beyond thirty its comparison allows some smaller endpoints and does not certify the whole table.",
+      "motivation": "A progression that cannot be extended can still end later than another progression of the same length. What are the actual minima?",
+      "statement": "For a positive integer $n$ consider the arithmetic progressions\n$$a,\\ a+d,\\ \\ldots,\\ a+(n-1)d$$\nwith integers $a\\ge 0$ and $d\\ge 1$. Each term must have a representation $x^2+y^2$ with nonnegative integers $x,y$. The pair may vary from term to term. Write $E(n)$ for the smallest possible last term.\n\nThe values of $E(1)$ through $E(33)$, read across successive rows, are\n\n$0,1,2,13,17,61$\n\n$73,85,97,109,121,961$\n\n$2225,2309,2393,2477,2561,2645$\n\n$2729,2813,2897,71633,479581,664445$\n\n$685697,1141625,1184129,4281133,4344889,4408645$\n\n$25371361,26143825,33344305$\n\nAt length $12$ a progression attaining the minimum starts at $37$ with common difference $84$. Its terms are\n\n$37,121,205,289,373,457,541,625,709,793,877,961$.\n\nNo progression of this length has a smaller last term under the same conditions. Continuing with the same difference would give $961+84=1045$, which cannot be written as a sum of two squares of nonnegative integers.",
+      "title": "Least endpoints for the first thirty three lengths of progressions of sums of two squares"
+    },
+    "zh": {
+      "contribution": "每个数值都要求给出达到它的数列，并排除所有正公差下更小的末项。例子还要求指出指定的数列在哪里中断。",
+      "credit": "Hugo Pfoertner 在 OEIS A398603 中列出数表和例子，在 A398604 中列出相应公差。Open Math Agents 的比较包含长度十三至三十的下界，thread3d 参与了这部分工作。对更长的数列，该比较仍容许某些更小的末项，不能据此确认整张表。",
+      "motivation": "一列数即使无法按原公差继续延伸，也可能比另一列同样长的数结束得更晚。最小末项到底是多少？",
+      "statement": "给定正整数 $n$，考虑由 $n$ 项组成的等差数列\n$$a,\\ a+d,\\ \\ldots,\\ a+(n-1)d.$$\n首项 $a$ 是非负整数，公差 $d$ 是正整数。要求每一项都能写成两个非负整数的平方和 $x^2+y^2$，各项可以选用不同的 $x,y$。记所有这样的数列中最小的末项为 $E(n)$。\n\n从上到下逐行接续，$E(1)$ 到 $E(33)$ 依次为\n\n$0,1,2,13,17,61$\n\n$73,85,97,109,121,961$\n\n$2225,2309,2393,2477,2561,2645$\n\n$2729,2813,2897,71633,479581,664445$\n\n$685697,1141625,1184129,4281133,4344889,4408645$\n\n$25371361,26143825,33344305$\n\n长度为 $12$ 时，首项为 $37$、公差为 $84$ 的数列达到这个最小值。各项依次为\n\n$37,121,205,289,373,457,541,625,709,793,877,961$。\n\n在同样的条件下，没有末项更小的十二项等差数列。继续按同一公差往后取一项，得到的 $961+84=1045$ 无法写成两个非负整数的平方和。",
+      "title": "两平方和等差数列在前 33 种长度下的最小末项"
+    }
+  },
+  "repository": "lean4human/L4H-20261224-111735-9567-PfoertnerSquareSumProgressionEndpoints",
+  "review_scope": {
+    "boundary_cases": "Index one uses the first list entry at position zero. The formal table ends at length thirty three inclusive. The later corrections to A093365 concern different lengths. A zero in the companion step table at length one marks the absence of any gap.",
+    "correspondence": {
+      "conclusion": "Every listed endpoint is attainable and minimal. The progression from 37 by steps of 84 attains 961 in twelve terms and 1045 is excluded.",
+      "correspondence": "The step is strictly positive. Starting at a and running forward gives exactly the terms obtained by starting at the endpoint and subtracting successive multiples of the step in reverse order. Requiring a nonnegative first term is equivalent to the endpoint being at least the total span. The witness must occur and be at most every other endpoint. Green and Tao, page fifty, obtain progressions of arbitrary length among primes congruent to one modulo four. Such primes are sums of two squares and are not perfect squares, so both coordinates can be positive. Thus both sets have members and taking the natural infimum gives the same minimum. Index one uses the first list entry at position zero. The formal table ends at length thirty three inclusive. The later corrections to A093365 concern different lengths. A zero in the companion step table at length one marks the absence of any gap.",
+      "definitions": "Zero is allowed as a coordinate and as the first term. A singleton has last term $a$ for every positive step.",
+      "hypotheses": "Integers from one through thirty three with all starts nonnegative and all steps positive.",
+      "reviewer": "site-review-SBeg3uZceihgpiegnoqCKsf-cKOvt90Y5KQsDr9qcZ8",
+      "scope": "Index one uses the first list entry at position zero. The formal table ends at length thirty three inclusive. The later corrections to A093365 concern different lengths. A zero in the companion step table at length one marks the absence of any gap.",
+      "source_statement": "For a positive integer $n$ consider the arithmetic progressions\n$$a,\\ a+d,\\ \\ldots,\\ a+(n-1)d$$\nwith integers $a\\ge 0$ and $d\\ge 1$. Each term must have a representation $x^2+y^2$ with nonnegative integers $x,y$. The pair may vary from term to term. Write $E(n)$ for the smallest possible last term.\n\nThe values of $E(1)$ through $E(33)$, read across successive rows, are\n\n$0,1,2,13,17,61$\n\n$73,85,97,109,121,961$\n\n$2225,2309,2393,2477,2561,2645$\n\n$2729,2813,2897,71633,479581,664445$\n\n$685697,1141625,1184129,4281133,4344889,4408645$\n\n$25371361,26143825,33344305$\n\nAt length $12$ a progression attaining the minimum starts at $37$ with common difference $84$. Its terms are\n\n$37,121,205,289,373,457,541,625,709,793,877,961$.\n\nNo progression of this length has a smaller last term under the same conditions. Continuing with the same difference would give $961+84=1045$, which cannot be written as a sum of two squares of nonnegative integers."
+    },
+    "dependencies": "Arithmetic and squares of natural numbers, finite progressions, comparison of endpoints and indexed lists. No unproved comparison is assumed.",
+    "domains": "Zero is allowed as a coordinate and as the first term. A singleton has last term $a$ for every positive step.",
+    "nonvacuity": "The singleton zero belongs. At length twelve the indicated progression reaches 961 and the next step leaves the set.",
+    "preparer": "site-publication-5572a96f74fab2325aa8c2a245c32ccd74d1153a",
+    "reviewer": "site-review-SBeg3uZceihgpiegnoqCKsf-cKOvt90Y5KQsDr9qcZ8",
+    "source_sha256": "b8ad77c97223824ddaadb2a8c9eca2f42bc8dc8485e461687a905205c3d94583",
+    "target_digest": "07490b5f95620ced65fc81a81b22d75e83877655565231eb26a2bed65697adf3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hugo Pfoertner"
+    ],
+    "locator": "Hugo Pfoertner, OEIS A398603, revision seven, lines two through seven. The table and the twelve term example.",
+    "path": "README.md",
+    "prior_credit": "Hugo Pfoertner reported the table and the example in OEIS A398603. The companion A398604 gives the steps. The Open Math Agents comparison includes lower bounds for lengths thirteen through thirty, due in part to thread3d. Beyond thirty its comparison allows some smaller endpoints and does not certify the whole table.",
+    "revision": "5572a96f74fab2325aa8c2a245c32ccd74d1153a",
+    "sha256": "b8ad77c97223824ddaadb2a8c9eca2f42bc8dc8485e461687a905205c3d94583"
+  },
+  "source_digest": "b8ad77c97223824ddaadb2a8c9eca2f42bc8dc8485e461687a905205c3d94583",
+  "sources": {
+    "README.md": {
+      "sha256": "b8ad77c97223824ddaadb2a8c9eca2f42bc8dc8485e461687a905205c3d94583"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Basic\n\ndef pfoertnerSquareSum (lo t : ℕ) : Prop :=\n  ∃ x y : ℕ, lo ≤ x ∧ lo ≤ y ∧ t = x ^ 2 + y ^ 2\n\ndef pfoertnerProgression (lo n a d : ℕ) : Prop :=\n  0 < d ∧ ∀ i : ℕ, i < n → pfoertnerSquareSum lo (a + i * d)\n\ndef pfoertnerEnd (lo n m : ℕ) : Prop :=\n  ∃ a d : ℕ, pfoertnerProgression lo n a d ∧ m = a + (n - 1) * d\n\ndef pfoertnerMinimum (lo n m : ℕ) : Prop :=\n  pfoertnerEnd lo n m ∧ ∀ t : ℕ, pfoertnerEnd lo n t → m ≤ t\n\ndef pfoertnerEndpoints : List ℕ :=\n  [0,1,2,13,17,61,73,85,97,109,121,961,2225,2309,2393,2477,2561,2645,\n   2729,2813,2897,71633,479581,664445,685697,1141625,1184129,4281133,\n   4344889,4408645,25371361,26143825,33344305]\n\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 1 ≤ n → n ≤ 33 →\n    ∃ m : ℕ, pfoertnerEndpoints[n - 1]? = some m ∧ pfoertnerMinimum 0 n m) ∧\n  pfoertnerProgression 0 12 37 84 ∧ 37 + 11 * 84 = (961 : ℕ) ∧\n  ¬ pfoertnerSquareSum 0 1045\n",
+    "state": "preparing",
+    "target_digest": "07490b5f95620ced65fc81a81b22d75e83877655565231eb26a2bed65697adf3"
+  },
+  "target_id": "proposition"
+}
